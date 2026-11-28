@@ -8,7 +8,6 @@ import static com.codeborne.selenide.Selenide.open;
 
 public class TextBoxPage {
 
-    // Elements
     private SelenideElement userNameInput = $("#userName");
     private SelenideElement userEmailInput = $("#userEmail");
     private SelenideElement currentAddressInput = $("#currentAddress");
@@ -20,47 +19,48 @@ public class TextBoxPage {
     private SelenideElement outputCurrentAddress = outputResults.$("#currentAddress");
     private SelenideElement outputPermanentAddress = outputResults.$("#permanentAddress");
 
-
-    // Actions
-    public void openPage() {
+    public TextBoxPage openPage() {
         open("/text-box");
+        return this;
     }
 
-    public void submitForm() {
+    public TextBoxPage submitForm() {
         submitButton.click();
+        return this;
     }
 
-    public void scrollIntoView() {
-        outputResults.scrollTo();
-    }
-
-    public void enterUserName(String value) {
+    public TextBoxPage enterUserName(String value) {
         userNameInput.setValue(value);
+        return this;
     }
 
-    public void enterUserEmail(String value) {
+    public TextBoxPage enterUserEmail(String value) {
         userEmailInput.setValue(value);
+        return this;
     }
 
-    public void enterCurrentAddress(String value) {
+    public TextBoxPage enterCurrentAddress(String value) {
         currentAddressInput.setValue(value);
+        return this;
     }
 
-    public void enterPermanentAddress(String value) {
+    public TextBoxPage enterPermanentAddress(String value) {
         permanentAddressInput.setValue(value);
+        return this;
     }
 
-    public void shouldShowAllSubmittedData(String userName, String userEmail,
-                                           String currentAddress, String permanentAddress) {
+    public TextBoxPage shouldShowAllSubmittedData(String userName, String userEmail, String currentAddress, String permanentAddress) {
         outputName.shouldHave(text(userName));
         outputEmail.shouldHave(text(userEmail));
         outputCurrentAddress.shouldHave(text(currentAddress));
         outputPermanentAddress.shouldHave(text(permanentAddress));
+        return this;
     }
 
-    public void shouldShowSubmittedName(String expectedName) {
+    public TextBoxPage shouldShowSubmittedName(String expectedName) {
         String expected = "Name: " + expectedName;
         outputName.shouldHave(text(expected));
+        return this;
     }
 
 }
