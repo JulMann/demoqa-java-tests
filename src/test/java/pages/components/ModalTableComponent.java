@@ -1,5 +1,7 @@
 package pages.components;
 
+import com.codeborne.selenide.SelenideElement;
+
 import static com.codeborne.selenide.Condition.empty;
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selectors.byText;
@@ -7,13 +9,18 @@ import static com.codeborne.selenide.Selenide.$;
 
 public class ModalTableComponent {
 
-    public void modalDataTable(String field, String value) {
-        $(".table-responsive").$(byText(field)).parent()
+    private final SelenideElement resultsTable = $(".table-responsive");
+    private SelenideElement getValueCell(String fieldLabel) {
+        return resultsTable.$(byText(fieldLabel)).parent().$$("td").get(1);
+    }
+
+    public void shouldShowValueFor(String field, String value) {
+        resultsTable.$(byText(field)).parent()
                 .shouldHave(text(value));
     }
 
-    public void modalEmptyDataTable(String field) {
-        $(".table-responsive").$(byText(field)).parent()
-                .$$("td").get(1).shouldHave(empty);
+    public void shouldShowEmptyValueFor(String field) {
+        getValueCell(field).shouldHave(empty);
     }
+
 }

@@ -147,12 +147,12 @@ public class RegistrationFormPage {
     }
 
     public RegistrationFormPage shouldShowSubmitData(String field, String value) {
-        modalTableComponent.modalDataTable(field, value);
+        modalTableComponent.shouldShowValueFor(field, value);
         return this;
     }
 
     public RegistrationFormPage shouldShowSubmitEmptyData(String field) {
-        modalTableComponent.modalEmptyDataTable(field);
+        modalTableComponent.shouldShowEmptyValueFor(field);
         return this;
     }
 
