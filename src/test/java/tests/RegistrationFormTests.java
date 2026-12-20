@@ -1,62 +1,96 @@
 package tests;
 
+import models.StateCity;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import pages.RegistrationFormPage;
 
+import java.util.List;
+
 import static java.lang.String.format;
 import static testData.TestData.*;
+import static utils.RandomUtils.*;
+
 
 public class RegistrationFormTests extends TestBase {
     RegistrationFormPage registrationFormPage = new RegistrationFormPage();
+    String userFirstName;
+    String userLastName;
+    String userEmailAddress;
+    String userGender;
+    String userNumber;
+    int day;
+    String month;
+    String year;
+    List<String> userSubject;
+    List<String> userHobbies;
+    String userCurrentAddress;
+    StateCity userStateAndCity;
+
+    @BeforeEach
+    void prepareData() {
+        userFirstName = getRandomFirstName();
+        userLastName = getRandomLastName();
+        userEmailAddress = getRandomUserEmail();
+        userGender = getRandomGender();
+        userNumber = getRandomUserNumber();
+        day = getRandomDay();
+        month = format("%s", getRandomMonth());
+        year = format("%s", getRandomYear());
+        userSubject = getRandomSubjects();
+        userHobbies = getRandomHobbies();
+        userCurrentAddress = getRandomAddress();
+        userStateAndCity = getRandomStateAndCity();
+   }
 
     @Test
     void successfulSubmissionAllFields() {
 
         registrationFormPage.openPage()
-                .enterFirstName(FIRST_NAME)
-                .enterLastName(LAST_NAME)
-                .enterEmail(USER_EMAIL)
-                .setGender(GENDER.get(1))
-                .enterNumber(USER_NUMBER)
-                .setDateOfBirth(DATE_OF_BIRTH_MONTH, DATE_OF_BIRTH_YEAR, DATE_OF_BIRTH_DAY)
-                .enterSubjects(SUBJECT)
-                .setHobbies(HOBBIES)
+                .enterFirstName(userFirstName)
+                .enterLastName(userLastName)
+                .enterEmail(userEmailAddress)
+                .setGender(userGender)
+                .enterNumber(userNumber)
+                .setDateOfBirth(year, month, day)
+                .enterSubjects(userSubject)
+                .setHobbies(userHobbies)
                 .uploadPicture(PICTURE)
-                .enterCurrentAddress(CURRENT_ADDRESS)
-                .setState(STATE_AND_CITIES.get(4).get(0))
-                .setCity(STATE_AND_CITIES.get(4).get(1))
+                .enterCurrentAddress(userCurrentAddress)
+                .setState(userStateAndCity.state())
+                .setCity(userStateAndCity.city())
                 .submitForm()
                 .shouldShowValidationState(VALIDATION_CLASS)
                 .shouldShowModalTitle(MODAL_TITLE)
-                .shouldShowSubmitData("Student Name", format("%s %s", FIRST_NAME, LAST_NAME))
-                .shouldShowSubmitData("Student Email", USER_EMAIL)
-                .shouldShowSubmitData("Gender", GENDER.get(1))
-                .shouldShowSubmitData("Mobile", USER_NUMBER)
-                .shouldShowSubmitData("Date of Birth", format("%s %s,%s", DATE_OF_BIRTH_DAY, DATE_OF_BIRTH_MONTH, DATE_OF_BIRTH_YEAR))
-                .shouldShowSubmitData("Subjects", String.join(", ", SUBJECT))
-                .shouldShowSubmitData("Hobbies", String.join(", ", HOBBIES))
+                .shouldShowSubmitData("Student Name", format("%s %s", userFirstName, userLastName))
+                .shouldShowSubmitData("Student Email", userEmailAddress)
+                .shouldShowSubmitData("Gender", userGender)
+                .shouldShowSubmitData("Mobile", userNumber)
+                .shouldShowSubmitData("Date of Birth", format("%s %s,%s", day, month, year))
+                .shouldShowSubmitData("Subjects", String.join(", ", userSubject))
+                .shouldShowSubmitData("Hobbies", String.join(", ", userHobbies))
                 .shouldShowSubmitData("Picture", PICTURE)
-                .shouldShowSubmitData("Address", CURRENT_ADDRESS)
-                .shouldShowSubmitData("State and City", format("%s %s", STATE_AND_CITIES.get(4).get(0), STATE_AND_CITIES.get(4).get(1)));
+                .shouldShowSubmitData("Address", userCurrentAddress)
+                .shouldShowSubmitData("State and City", format("%s %s", userStateAndCity.state(), userStateAndCity.city()));
     }
 
     @Test
     void successfulSubmissionOnlyRequiredFields() {
 
         registrationFormPage.openPage()
-                .enterFirstName(FIRST_NAME)
-                .enterLastName(LAST_NAME)
-                .setGender(GENDER.get(1))
-                .enterNumber(USER_NUMBER)
-                .setDateOfBirth(DATE_OF_BIRTH_MONTH, DATE_OF_BIRTH_YEAR, DATE_OF_BIRTH_DAY)
+                .enterFirstName(userFirstName)
+                .enterLastName(userLastName)
+                .setGender(userGender)
+                .enterNumber(userNumber)
+                .setDateOfBirth(year, month, day)
                 .submitForm()
                 .shouldShowValidationState(VALIDATION_CLASS)
                 .shouldShowModalTitle(MODAL_TITLE)
-                .shouldShowSubmitData("Student Name", format("%s %s", FIRST_NAME, LAST_NAME))
+                .shouldShowSubmitData("Student Name", format("%s %s", userFirstName, userLastName))
                 .shouldShowSubmitEmptyData("Student Email")
-                .shouldShowSubmitData("Gender", GENDER.get(1))
-                .shouldShowSubmitData("Mobile", USER_NUMBER)
-                .shouldShowSubmitData("Date of Birth", format("%s %s,%s", DATE_OF_BIRTH_DAY, DATE_OF_BIRTH_MONTH, DATE_OF_BIRTH_YEAR))
+                .shouldShowSubmitData("Gender", userGender)
+                .shouldShowSubmitData("Mobile", userNumber)
+                .shouldShowSubmitData("Date of Birth", format("%s %s,%s", day, month, year))
                 .shouldShowSubmitEmptyData("Subjects")
                 .shouldShowSubmitEmptyData("Hobbies")
                 .shouldShowSubmitEmptyData("Picture")
@@ -74,9 +108,7 @@ public class RegistrationFormTests extends TestBase {
                 .shouldShowRedBorderFirstName(BORDER_PROPERTY, RED_COLOR)
                 .shouldShowRedBorderLastName(BORDER_PROPERTY, RED_COLOR)
                 .shouldShowRedBorderUserNumber(BORDER_PROPERTY, RED_COLOR)
-                .shouldShowRedBorderGender(GENDER.get(0), BORDER_PROPERTY, RED_COLOR)
-                .shouldShowRedBorderGender(GENDER.get(1), BORDER_PROPERTY, RED_COLOR)
-                .shouldShowRedBorderGender(GENDER.get(2), BORDER_PROPERTY, RED_COLOR);
+                .shouldShowRedBorderGender(userGender, BORDER_PROPERTY, RED_COLOR);
 
     }
 
@@ -84,10 +116,10 @@ public class RegistrationFormTests extends TestBase {
     void unsuccessfulSubmissionSpacesInsteadName() {
 
         registrationFormPage.openPage()
-                .enterFirstName(ONLY_WHITESPACE_FIRST_NAME)
-                .enterLastName(ONLY_WHITESPACE_LAST_NAME)
-                .setGender(GENDER.get(0))
-                .enterNumber(USER_NUMBER)
+                .enterFirstName(WHITESPACE_STRING)
+                .enterLastName(WHITESPACE_STRING)
+                .setGender(userGender)
+                .enterNumber(userNumber)
                 .submitForm()
                 .shouldShowValidationState(VALIDATION_CLASS)
                 .shouldShowRedBorderFirstName(BORDER_PROPERTY, RED_COLOR)
@@ -99,10 +131,11 @@ public class RegistrationFormTests extends TestBase {
     void unsuccessfulSubmissionSpacesInsteadNumber() {
 
         registrationFormPage.openPage()
-                .enterFirstName(FIRST_NAME)
-                .enterLastName(LAST_NAME)
-                .setGender(GENDER.get(1))
-                .enterNumber(WHITESPACE_USER_NUMBER)
+                .enterFirstName(userFirstName)
+                .enterLastName(userLastName)
+                .setGender(userGender)
+                .enterNumber(WHITESPACE_STRING)
+                .setDateOfBirth(year, month, day)
                 .submitForm()
                 .shouldShowValidationState(VALIDATION_CLASS)
                 .shouldShowRedBorderUserNumber(BORDER_PROPERTY, RED_COLOR);
@@ -113,12 +146,12 @@ public class RegistrationFormTests extends TestBase {
     void unsuccessfulSubmissionInvalidEmail() {
 
         registrationFormPage.openPage()
-                .enterFirstName(FIRST_NAME)
-                .enterLastName(LAST_NAME)
-                .enterEmail(INVALID_USER_EMAIL)
-                .setGender(GENDER.get(1))
-                .enterNumber(USER_NUMBER)
-                .setDateOfBirth(DATE_OF_BIRTH_MONTH, DATE_OF_BIRTH_YEAR, DATE_OF_BIRTH_DAY)
+                .enterFirstName(userFirstName)
+                .enterLastName(userLastName)
+                .enterEmail(INVALID_EMAIL)
+                .setGender(userGender)
+                .enterNumber(userNumber)
+                .setDateOfBirth(year, month, day)
                 .submitForm()
                 .shouldShowValidationState(VALIDATION_CLASS)
                 .shouldShowRedBorderEmail(BORDER_PROPERTY, RED_COLOR);
@@ -131,9 +164,9 @@ public class RegistrationFormTests extends TestBase {
         registrationFormPage.openPage()
                 .enterFirstName(INVALID_FIRST_NAME)
                 .enterLastName(INVALID_LAST_NAME)
-                .setGender(GENDER.get(1))
-                .enterNumber(USER_NUMBER)
-                .setDateOfBirth(DATE_OF_BIRTH_MONTH, DATE_OF_BIRTH_YEAR, DATE_OF_BIRTH_DAY)
+                .setGender(userGender)
+                .enterNumber(userNumber)
+                .setDateOfBirth(year, month, day)
                 .submitForm()
                 .shouldShowValidationState(VALIDATION_CLASS)
                 .shouldShowRedBorderFirstName(BORDER_PROPERTY, RED_COLOR)

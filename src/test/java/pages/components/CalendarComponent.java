@@ -8,13 +8,15 @@ public class CalendarComponent {
 
     private final SelenideElement monthSelect = $(".react-datepicker__month-select");
     private final SelenideElement yearSelect = $(".react-datepicker__year-select");
-    private SelenideElement getDay(String day) {
-        return $(String.format(".react-datepicker__day--0%s:not(.react-datepicker__day--outside-month)", day));
+    private static final String DAY_SELECTOR = ".react-datepicker__day--%s:not(.react-datepicker__day--outside-month)";
+
+    private SelenideElement getDay(int day) {
+        return $(String.format(DAY_SELECTOR, String.format("%03d", day)));
     }
 
-    public void setDate(String month, String year, String day) {
-        monthSelect.selectOption(month);
+    public void setDate(String year, String month, int day) {
         yearSelect.selectOptionByValue(year);
+        monthSelect.selectOption(month);
         getDay(day).click();
     }
 

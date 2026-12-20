@@ -69,9 +69,9 @@ public class RegistrationFormPage {
         return this;
     }
 
-    public RegistrationFormPage setDateOfBirth(String month, String year, String day) {
+    public RegistrationFormPage setDateOfBirth(String year, String month, int day) {
         calendarContainer.click();
-        calendarComponent.setDate(month, year, day);
+        calendarComponent.setDate(year, month, day);
         return this;
     }
 
