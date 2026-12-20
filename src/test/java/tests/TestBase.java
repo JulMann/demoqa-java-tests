@@ -14,7 +14,7 @@ public class TestBase {
         Configuration.baseUrl = "https://demoqa.com";
     }
 
-    @AfterEach
+     @AfterEach
     void afterEach() {
         closeWebDriver();
     }
